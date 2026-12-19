@@ -1,0 +1,32 @@
+﻿{
+  "name": "GAS Project Desk",
+  "short_name": "GAS Desk",
+  "description": "จัดการโปรเจกต์ Google Apps Script ของคุณในที่เดียว",
+  "start_url": "/GoogleAppScript/",
+  "scope": "/GoogleAppScript/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0d6e49",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "/GoogleAppScript/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/GoogleAppScript/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/GoogleAppScript/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
