@@ -12,7 +12,8 @@ function doGet(e) {
   template.csrfToken = createCsrfToken_();
   return template.evaluate()
     .setTitle('GAS Project Desk')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function doPost(e) {
