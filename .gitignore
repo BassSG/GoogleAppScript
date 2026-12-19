@@ -1,0 +1,5 @@
+_backup/
+node_modules/
+.clasp.json
+*.log
+.DS_Store
