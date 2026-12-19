@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAS Project Desk</title>
+  <style>
+    :root { color-scheme: light; font-family: "IBM Plex Sans Thai", "Inter", system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #f4f7f5; color: #16221e; }
+    .shell { display: flex; flex-direction: column; height: 100%; }
+    .bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 14px; background: #ffffff; border-bottom: 1px solid #e1e8e4;
+      font-size: 13px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #0f5132; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #198754; display: inline-block; }
+    .hint { color: #5b6b65; font-size: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 8px; text-decoration: none;
+      background: #0f6f4a; color: #ffffff; font-weight: 500; font-size: 12px;
+    }
+    .btn:hover { background: #0c5c3d; }
+    iframe { flex: 1; width: 100%; border: 0; background: #f4f7f5; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="bar">
+      <div class="brand"><span class="dot"></span>GAS Project Desk (Live)</div>
+      <div class="hint">หากหน้าจอไม่โหลดเพราะเบราว์เซอร์บล็อกการล็อกอิน Google ใน iframe ให้กดปุ่มเปิดตรง</div>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbwr1LidyaD8WFPfOUJ3ESkcVCgQN34cVeLf29nUK1uISBrTIo1QY8aSl-07mRR8wYRa/exec" target="_top" rel="noopener">เปิด Web App จริง ↗</a>
+    </div>
+    <iframe src="https://script.google.com/macros/s/AKfycbwr1LidyaD8WFPfOUJ3ESkcVCgQN34cVeLf29nUK1uISBrTIo1QY8aSl-07mRR8wYRa/exec" title="GAS Project Desk Live Web App" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</body>
+</html>
