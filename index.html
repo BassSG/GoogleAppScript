@@ -235,7 +235,7 @@
   <script>
     (function () {
       'use strict';
-      var PAGE_SIZE = 10;
+      var PAGE_SIZE = 100;
       var DEMO_MODE = !(typeof google !== 'undefined' && google.script && google.script.run);
       var demoFiles = [
         { id:'demo-project-alpha-0001', name:'ตัวอย่าง · ระบบรายงาน', owner:'โหมดตัวอย่าง', modifiedTime:Date.now()-3600000, starred:true, sharedDrive:false },
@@ -325,8 +325,9 @@
       }
       function updateCounts(){
         var total=currentFiles.length;var starred=currentFiles.filter(function(file){return file.starred}).length;var shared=currentFiles.filter(function(file){return file.sharedDrive}).length;
-        elements.statCount.textContent=String(total);elements.statStarred.textContent=String(starred);elements.statPage.textContent=String(pageIndex+1);
-        elements.navCountAll.textContent=String(total);elements.navCountStarred.textContent=String(starred);elements.navCountShared.textContent=String(shared)
+        var more=!!nextPageToken;var totalLabel=more?String(total)+'+':String(total);
+        elements.statCount.textContent=totalLabel;elements.statStarred.textContent=more?String(starred)+'+':String(starred);elements.statPage.textContent=String(pageIndex+1);
+        elements.navCountAll.textContent=totalLabel;elements.navCountStarred.textContent=String(starred);elements.navCountShared.textContent=String(shared)
       }
       function render(files){
         currentFiles=Array.isArray(files)?files.filter(function(file){return file&&isSafeProjectId(file.id)}):[];
@@ -337,7 +338,7 @@
           else appendEmpty('ยังไม่มีโปรเจกต์','เมื่อมีโปรเจกต์ Apps Script รายการจะแสดงอยู่ตรงนี้')
         }else currentFiles.forEach(function(project){elements.grid.appendChild(makeCard(project))});
         updateCounts();elements.pageLabel.textContent='หน้า '+(pageIndex+1);
-        elements.count.textContent=currentFiles.length?'แสดง '+currentFiles.length+' รายการ':'ไม่มีรายการที่ตรงกัน';
+        elements.count.textContent=currentFiles.length?('แสดง '+currentFiles.length+' รายการ'+(nextPageToken?' (มีหน้าถัดไป)':'')):'ไม่มีรายการที่ตรงกัน';
         elements.footerStatus.textContent=DEMO_MODE?'ข้อมูลตัวอย่าง • การเปลี่ยนแปลงอยู่ในหน้านี้เท่านั้น':'จัดการโปรเจกต์ Apps Script ได้ในที่เดียว';
         elements.previous.disabled=busy||pageIndex<=0;elements.next.disabled=busy||!nextPageToken;syncFilterControls()
       }
